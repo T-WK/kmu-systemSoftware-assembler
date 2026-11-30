@@ -19,8 +19,10 @@
 
 1. `python assembler.py examples/asm_example1.s --listing`으로 `.bin`과 `.lst`를 만듭니다.
 2. https://cpulator.01xz.net/?sys=rv32-de10-lite 를 엽니다.
-3. raw 이미지를 `0x00010000`에 적재하고 PC를 `0x00010000`으로 맞춥니다. CPUlator에서 raw 바이너리를 적재하는 메뉴는 이 작업에서 확인하지 못했으므로 직접 확인해야 합니다. ELF 로더에 `.bin`을 그대로 열 수 있다고 가정하면 안 됩니다.
-4. 대안으로 원본 `.s`를 CPUlator 편집기에 붙여 넣고 Compile and Load 한 뒤, 메모리 창의 바이트를 `.lst`와 비교할 수 있습니다. 다만 CPUlator 내장 어셈블러는 하위 12비트가 0인 큰 `li`를 한 명령으로 줄일 수 있어 그 뒤 주소가 달라질 수 있습니다.
+3. Settings 창의 **Debugging Checks**에서 **Instruction fetch: Outside a code section** 체크를 해제합니다. CPUlator는 ELF나 편집기로 로드한 프로그램의 `.text` 영역만 코드 영역으로 알고 있어서, Raw로 적재한 메모리에서 명령을 가져오면 첫 명령 실행 직후 `Instruction fetched from a location outside of a code section`을 띄우고 멈춥니다. 이것은 시뮬레이터의 디버깅 검사이며 CPU 예외가 아닙니다. 다른 디버깅 검사 메시지가 같은 이유로 뜨면 해당 항목도 해제합니다.
+4. File → Load/Save Memory... 를 열고 Format을 **Raw**, Load의 Start address를 `10000`(16진수)으로 둔 뒤 Load from file ... 로 `.bin`을 고릅니다.
+5. Registers 창에서 `pc`를 `00010000`으로 바꾸고 Continue(F3)로 실행합니다. 장치(LEDR, HEX, KEY, JTAG UART, VGA)가 예제 요구대로 동작하는지 확인합니다.
+6. 기계어 대조: Disassembly 창의 `0x00010000`부터의 기계어를 `.lst`와 비교합니다. 대안으로 원본 `.s`를 CPUlator 편집기에 붙여 넣고 Compile and Load 한 뒤, 메모리 창의 바이트를 `.lst`와 비교할 수 있습니다. 다만 CPUlator 내장 어셈블러는 하위 12비트가 0인 큰 `li`를 한 명령으로 줄일 수 있어 그 뒤 주소가 달라질 수 있습니다.
 
 ## 구현·검증 중 발견해 수정한 문제
 
