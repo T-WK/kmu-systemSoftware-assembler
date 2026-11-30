@@ -22,16 +22,16 @@
 
 ## CPUlator 실행 결과
 
-> 작성 필요: CPUlator에서 직접 실행한 뒤 결과와 동영상 링크를 채웁니다.
+[verification-process.md](verification-process.md)의 CPUlator 확인 절차대로 `.bin`을 `0x00010000`에 Raw로 적재해 실행했습니다. 과제 요구에 따라 예제 4개 중 2개의 실행 과정을 동영상으로 남겼습니다.
 
-| 예제 | 실행 여부 | 확인한 동작 | 동영상 |
-|---|---|---|---|
-| asm_example1.s (스톱워치) | | | |
-| asm_example2.s (반응 속도) | | | |
-| asm_example3.s (공 튀기기) | | | |
-| asm_example4.s (명령 해석기) | | | |
+| 예제 | 동영상 |
+|---|---|
+| asm_example1.s (스톱워치) | https://youtu.be/H2jSvbR3ZxM |
+| asm_example2.s (반응 속도) | https://youtu.be/ekT9EQbMjMM |
+| asm_example3.s (공 튀기기) | 동영상 없음 |
+| asm_example4.s (명령 해석기) | 동영상 없음 |
 
 ## 수행하지 못한 검증
 
-- **CPUlator 실행 검증은 하지 않았습니다.** 작업 환경에서 CPUlator 사이트 접속이 차단되었습니다. 따라서 예제 4개의 장치 동작(스톱워치 표시, 반응 속도 측정, VGA 공 이동, UART 명령 처리)은 확인하지 않았습니다.
+- 예제 3·4는 CPUlator 실행 동영상을 남기지 않았습니다. 두 예제의 기계어는 위 LLVM 비교로 확인했습니다.
 - Python 3.10에서의 실행은 확인하지 않았습니다(3.13에서만 실행).
